@@ -1,0 +1,136 @@
+.intro-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 48px 24px;
+  background: var(--dark-green);
+  color: var(--cream);
+  opacity: 1;
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.intro-page--transitioning {
+  opacity: 0;
+  transform: scale(1.015);
+  pointer-events: none;
+}
+
+.intro-page__content {
+  width: min(980px, 80%);
+  text-align: center;
+}
+
+.intro-page__heading {
+  margin: 0 0 24px;
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3vw, 5rem);
+  line-height: 1;
+}
+
+.intro-page__name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.5vw, 18px);
+  min-height: 240px;
+  width: min(760px, 88%);
+  margin: 0 auto 24px;
+}
+
+.intro-page__letter {
+  width: 23%;
+  height: auto;
+  flex: 0 0 23%;
+}
+
+.intro-page__letter--y {
+  transform: rotate(8deg) translateY(-5%);
+  margin-right: -2%;
+}
+
+.intro-page__letter--i {
+  transform: rotate(-5deg) translateY(-8%);
+  margin-right: -2%;
+}
+
+.intro-page__letter--n {
+  transform: rotate(-10deg) translateY(2%);
+  margin-right: -2%;
+}
+
+.intro-page__letter--a {
+  transform: rotate(7deg) translateY(-5%);
+}
+
+.intro-page__description {
+  margin: 22px 0 36px;
+  color: var(--cream);
+  font-family: var(--font-secondary-heading);
+  font-size: clamp(1.35rem, 3vw, 2.6rem);
+  font-weight: 700;
+}
+
+.intro-page__subline {
+  margin: 0 0 22px;
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 2vw, 1.8rem);
+  font-style: italic;
+}
+
+.intro-page__button {
+  min-width: min(620px, 90%);
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--cream);
+  font-family: var(--font-secondary-heading);
+  font-size: clamp(1.1rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.intro-page__button:hover,
+.intro-page__button:focus-visible {
+  background: var(--bright-red);
+  transform: translateY(-2px);
+}
+
+.intro-page__button:disabled {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-page {
+    transition: none;
+  }
+
+  .intro-page--transitioning {
+    transform: none;
+  }
+
+  .intro-page__button {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro-page {
+    padding: 32px 8px;
+  }
+
+  .intro-page__name {
+    gap: 2px;
+    min-height: 150px;
+  }
+
+  .intro-page__letter {
+    width: 23vw;
+  }
+
+  .intro-page__description {
+    margin-bottom: 24px;
+  }
+}

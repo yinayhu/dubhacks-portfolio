@@ -1,0 +1,39 @@
+.mahjong-table {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
+  padding: 8px 8%;
+  box-sizing: border-box;
+}
+
+.mahjong-table__image {
+  display: block;
+  width: min(760px, 82%);
+  height: auto;
+  transform: scale(1) rotate(0deg);
+  transform-origin: center;
+  transition: transform 220ms ease-out;
+}
+
+.mahjong-table__image:hover {
+  transform: scale(1.025) rotate(-1deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mahjong-table__image {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .mahjong-table {
+    padding: 8px 10%;
+  }
+
+  .mahjong-table__image {
+    width: min(410px, 84%);
+  }
+}

@@ -1,0 +1,142 @@
+.landing-page-content {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 48px;
+  scroll-margin-top: 24px;
+}
+
+.landing-page-content__revisit {
+  display: block;
+  margin: 0 auto 20px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--beige);
+  color: var(--dark-green);
+  font-family: var(--font-secondary-heading);
+  font-weight: 700;
+}
+
+.landing-page-content__revisit:hover,
+.landing-page-content__revisit:focus-visible {
+  filter: brightness(0.96);
+}
+
+.landing-page-content__heading {
+  margin: 0 0 20px;
+  color: var(--bright-red);
+  font-family: var(--font-second-heading);
+  font-size: clamp(1.8rem, 3.2vw, 3rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-align: center;
+}
+
+.landing-page-content__composition {
+  position: relative;
+  width: min(1060px, 100%);
+  height: clamp(470px, 52vw, 560px);
+  margin: 0 auto;
+}
+
+.landing-page-content__star {
+  position: absolute;
+  z-index: 2;
+  width: clamp(190px, 30vw, 300px);
+  height: auto;
+  user-select: none;
+  transform-origin: center;
+}
+
+.landing-page-content__star:hover,
+.landing-page-content__star:focus-visible {
+  animation: star-wiggle 420ms ease-in-out forwards;
+}
+
+@keyframes star-wiggle {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  35% {
+    transform: scale(1.06) rotate(1.5deg);
+  }
+
+  70% {
+    transform: scale(1.065) rotate(-1.5deg);
+  }
+
+  100% {
+    transform: scale(1.06) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-page-content__star:hover,
+  .landing-page-content__star:focus-visible {
+    animation: none;
+  }
+}
+
+.landing-page-content__star--work {
+  top: 52px;
+  left: 1%;
+}
+
+.landing-page-content__star--team {
+  top: 46px;
+  right: 1%;
+}
+
+.landing-page-content__star--detail {
+  bottom: 28px;
+  left: 4%;
+}
+
+.landing-page-content__star--whimsy {
+  right: 4%;
+  bottom: 26px;
+}
+
+.landing-page-content__footer {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.landing-page-content__footer p {
+  margin: 12px 0 0;
+  color: var(--dark-green);
+}
+
+@media (max-width: 640px) {
+  .landing-page-content {
+    width: calc(100% - 16px);
+    padding-top: 20px;
+  }
+
+  .landing-page-content__composition {
+    height: 390px;
+  }
+
+  .landing-page-content__star {
+    width: 145px;
+  }
+
+  .landing-page-content__star--work {
+    top: 48px;
+  }
+
+  .landing-page-content__star--team {
+    top: 42px;
+  }
+
+  .landing-page-content__star--detail {
+    bottom: 18px;
+  }
+
+  .landing-page-content__star--whimsy {
+    bottom: 16px;
+  }
+}

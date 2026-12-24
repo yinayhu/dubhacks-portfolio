@@ -1,26 +1,54 @@
 import './App.css'
+import { useEffect, useRef, useState } from 'react'
+import IntroPage from './components/IntroPage'
+import LandingPage from './components/LandingPage'
+import Navbar from './components/Navbar'
 
 function App() {
-  return (
-    <div className="landing-page">
-      <nav className="navigation" aria-label="Primary navigation">
-        <a className="brand" href="#">Northstar</a>
-        <ul className="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+  const [showLanding, setShowLanding] = useState(false)
+  const [isTransitioning, setIsTransitioning] = useState(false)
+  const transitionTimer = useRef(null)
 
-      <main className="hero">
-        <p className="eyebrow">Creative studio</p>
-        <h1>Ideas made clear.</h1>
-        <p className="subtitle">
-          We create thoughtful digital experiences that help ambitious brands
-          connect, communicate, and grow.
-        </p>
-        <a className="cta" href="#work">Explore our work</a>
-      </main>
+  useEffect(() => {
+    return () => {
+      if (transitionTimer.current) {
+        window.clearTimeout(transitionTimer.current)
+      }
+    }
+  }, [])
+
+  const enterLandingPage = () => {
+    if (isTransitioning) {
+      return
+    }
+
+    setIsTransitioning(true)
+    transitionTimer.current = window.setTimeout(() => {
+      setShowLanding(true)
+      setIsTransitioning(false)
+    }, 300)
+  }
+
+  const revisitIntro = () => {
+    setShowLanding(false)
+  }
+
+  if (!showLanding) {
+    return (
+      <IntroPage
+        onEnter={enterLandingPage}
+        isTransitioning={isTransitioning}
+      />
+    )
+  }
+
+  return (
+    <div className="landing-page landing-page--entered">
+      <Navbar />
+      <LandingPage onRevisitIntro={revisitIntro} />
+      <div id="projects" className="page-anchor page-anchor--end" aria-hidden="true" />
+      <div id="why-dh" className="page-anchor page-anchor--end" aria-hidden="true" />
+      <div id="play" className="page-anchor page-anchor--end" aria-hidden="true" />
     </div>
   )
 }
