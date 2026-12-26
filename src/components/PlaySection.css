@@ -1,0 +1,108 @@
+.play-section {
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--bright-red);
+  color: var(--cream);
+}
+
+.play-section__arrow {
+  height: 44px;
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  line-height: 0.8;
+  text-align: center;
+}
+
+.play-section__content {
+  min-height: 420px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 320px 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 48px 48px;
+}
+
+.play-section__copy {
+  align-self: start;
+  padding-top: 20px;
+  font-family: var(--font-secondary-heading);
+  text-align: left;
+}
+
+.play-section__copy p {
+  margin: 8px 0 0;
+  line-height: 1.35;
+}
+
+.play-section__title {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 20px;
+  color: var(--cream);
+  font-family: var(--font-secondary-heading);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1;
+}
+
+.play-section__title [lang="zh"] {
+  font-family: sans-serif;
+}
+
+.play-section__art-area {
+  position: relative;
+  width: 320px;
+}
+
+.play-section__placeholder {
+  width: 260px;
+  min-height: 300px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border: 3px dashed var(--dark-green);
+  border-bottom: 18px solid var(--sage);
+  background: var(--cream);
+  color: var(--dark-green);
+  font-family: var(--font-secondary-heading);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.play-section__doodle-note {
+  position: absolute;
+  top: 50%;
+  right: -132px;
+  width: 120px;
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-secondary-heading);
+  font-size: 0.85rem;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 760px) {
+  .play-section__content {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 24px 24px 48px;
+  }
+
+  .play-section__copy {
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .play-section__art-area {
+    margin-top: 8px;
+  }
+
+  .play-section__doodle-note {
+    display: none;
+  }
+}

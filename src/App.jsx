@@ -1,8 +1,11 @@
 import './App.css'
 import { useEffect, useRef, useState } from 'react'
+import DesignArtSection from './components/DesignArtSection'
 import IntroPage from './components/IntroPage'
 import LandingPage from './components/LandingPage'
 import Navbar from './components/Navbar'
+import PlaySection from './components/PlaySection'
+import ProjectsSection from './components/ProjectsSection'
 
 function App() {
   const [showLanding, setShowLanding] = useState(false)
@@ -44,11 +47,14 @@ function App() {
 
   return (
     <div className="landing-page landing-page--entered">
-      <Navbar />
-      <LandingPage onRevisitIntro={revisitIntro} />
-      <div id="projects" className="page-anchor page-anchor--end" aria-hidden="true" />
-      <div id="why-dh" className="page-anchor page-anchor--end" aria-hidden="true" />
-      <div id="play" className="page-anchor page-anchor--end" aria-hidden="true" />
+      <main className="landing-page__main">
+        <Navbar />
+        <LandingPage onRevisitIntro={revisitIntro} />
+        <ProjectsSection />
+        <DesignArtSection />
+        <span id="why-dh" className="page-anchor" aria-hidden="true" />
+        <PlaySection />
+      </main>
     </div>
   )
 }

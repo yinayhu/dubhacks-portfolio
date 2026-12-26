@@ -17,9 +17,16 @@
 }
 
 .landing-page {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   background: var(--cream);
   color: var(--dark-green);
+}
+
+.landing-page__main {
+  flex: 1 0 auto;
+  min-height: 0;
 }
 
 .landing-page--entered {
