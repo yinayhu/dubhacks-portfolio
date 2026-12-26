@@ -1,8 +1,14 @@
 .landing-page-content {
   width: min(1120px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 28px 0 48px;
+  padding: 64px 0 48px;
   scroll-margin-top: 24px;
+}
+
+@media (max-width: 640px) {
+  .landing-page-content {
+    padding-top: 48px;
+  }
 }
 
 .landing-page-content__revisit {

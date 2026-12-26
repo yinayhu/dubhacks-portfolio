@@ -38,37 +38,98 @@
   margin: 0 auto 24px;
 }
 
-.intro-page__letter {
+.intro-page__tile {
   width: 23%;
-  height: auto;
+  aspect-ratio: 1;
   flex: 0 0 23%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  perspective: 900px;
+  cursor: pointer;
 }
 
-.intro-page__letter--y {
+.intro-page__tile--y {
   transform: rotate(8deg) translateY(-5%);
   margin-right: -2%;
 }
 
-.intro-page__letter--i {
+.intro-page__tile--i {
   transform: rotate(-5deg) translateY(-8%);
   margin-right: -2%;
 }
 
-.intro-page__letter--n {
+.intro-page__tile--n {
   transform: rotate(-10deg) translateY(2%);
   margin-right: -2%;
 }
 
-.intro-page__letter--a {
+.intro-page__tile--a {
   transform: rotate(7deg) translateY(-5%);
 }
 
+.intro-page__tile-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.intro-page__tile--flipped .intro-page__tile-inner {
+  transform: rotateY(180deg);
+}
+
+.intro-page__tile-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.intro-page__tile-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.intro-page__tile-face--back {
+  transform: rotateY(180deg);
+}
+
+.intro-page__tile:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
 .intro-page__description {
-  margin: 22px 0 36px;
+  min-height: 1.2em;
+  margin: 22px 0 100px;
   color: var(--cream);
   font-family: var(--font-secondary-heading);
-  font-size: clamp(1.35rem, 3vw, 2.6rem);
+  font-size: clamp(1.35rem, 2vw, 2.6rem);
   font-weight: 700;
+  cursor: default;
+}
+
+.intro-page__description-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-left: 4px;
+  background: currentColor;
+  vertical-align: -0.08em;
+  animation: intro-description-caret 700ms steps(1, end) infinite;
+}
+
+@keyframes intro-description-caret {
+  50% {
+    opacity: 0;
+  }
 }
 
 .intro-page__subline {
@@ -114,6 +175,14 @@
   .intro-page__button {
     transition: none;
   }
+
+  .intro-page__tile-inner {
+    transition: none;
+  }
+
+  .intro-page__description-caret {
+    animation: none;
+  }
 }
 
 @media (max-width: 640px) {
@@ -126,7 +195,7 @@
     min-height: 150px;
   }
 
-  .intro-page__letter {
+  .intro-page__tile {
     width: 23vw;
   }
 

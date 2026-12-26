@@ -1,9 +1,37 @@
+.navbar-shell {
+  width: 100%;
+}
+
 .navbar {
   --navbar-accent: var(--bright-red);
 
+  position: relative;
+  z-index: 100;
   width: 100%;
   padding: 20px 24px 12px;
   background: transparent;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.navbar--floating {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.about-route .navbar {
+  background: var(--cream);
+}
+
+.about-route .navbar--floating {
+  background: var(--cream);
+}
+
+.navbar--hidden {
+  transform: translateY(-110%);
 }
 
 .navbar__links {

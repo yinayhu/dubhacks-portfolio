@@ -5,7 +5,7 @@ const projects = [
   {
     number: '1',
     title: "google maps tailored to students' needs",
-    description: 'over went to work at a new cafe and discovered there were no outlets? this app eliminates the need to "guess" whether your study needs will be met.',
+    description: 'ever went to work at a new cafe and discovered there were no outlets? this app eliminates the need to "guess" whether your study needs will be met.',
     image: null,
     imageAlt: '',
     href: '#project-1',
