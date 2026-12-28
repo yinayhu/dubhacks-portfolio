@@ -71,9 +71,9 @@ a:focus-visible {
   position: absolute;
   width: 0.625rem;
   height: 0.625rem;
-  border: 0 solid var(--gold);
+  border: 0 solid var(--bright-red);
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--bright-red);
   transform: translate(-50%, -50%) scale(1);
   transition:
     transform 160ms cubic-bezier(0.2, 0.75, 0.25, 1),
@@ -87,7 +87,7 @@ a:focus-visible {
   width: max-content;
   padding: 0.55rem 0.75rem;
   border-radius: 1rem;
-  background: var(--gold);
+  background: var(--bright-red);
   color: var(--cream);
   font-family: var(--font-heading);
   font-size: var(--small);
@@ -107,11 +107,18 @@ a:focus-visible {
     visibility 0s linear 180ms;
 }
 
-.custom-cursor.custom-cursor--tile-hover .custom-cursor__circle {
+.custom-cursor.custom-cursor--tile-hover .custom-cursor__circle,
+.custom-cursor.custom-cursor--project-hover .custom-cursor__circle {
   display: none;
 }
 
-.custom-cursor.custom-cursor--tile-hover .custom-cursor__tile-label {
+.custom-cursor.custom-cursor--on-bright-red .custom-cursor__circle {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+
+.custom-cursor.custom-cursor--tile-hover .custom-cursor__tile-label,
+.custom-cursor.custom-cursor--project-hover .custom-cursor__tile-label {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, -50%) scale(1);
@@ -120,8 +127,13 @@ a:focus-visible {
 
 .custom-cursor.custom-cursor--clickable .custom-cursor__circle {
   border-width: 2px;
+  border-color: var(--bright-red);
   background: transparent;
   transform: translate(-50%, -50%) scale(1.08);
+}
+
+.custom-cursor.custom-cursor--on-bright-red.custom-cursor--clickable .custom-cursor__circle {
+  border-color: var(--gold);
 }
 
 .custom-cursor.custom-cursor--pressed .custom-cursor__circle {

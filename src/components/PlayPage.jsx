@@ -273,10 +273,8 @@ function PlayPage() {
         <div
           className="play-page__image-hover-label"
           style={{
-            left: `${Math.min(imageHoverLabel.x + 18, window.innerWidth - 232)}px`,
-            top: `${imageHoverLabel.y + 18 > window.innerHeight - 70
-              ? imageHoverLabel.y - 70
-              : imageHoverLabel.y + 18}px`,
+            left: `${imageHoverLabel.x}px`,
+            top: `${imageHoverLabel.y}px`,
           }}
           aria-hidden="true"
         >

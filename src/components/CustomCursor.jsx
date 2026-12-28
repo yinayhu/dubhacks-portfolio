@@ -2,10 +2,33 @@ import { useEffect, useRef } from 'react'
 
 function CustomCursor() {
     const cursorRef = useRef(null)
+    const labelRef = useRef(null)
 
     useEffect(() => {
         const clickableSelector =
             'a, button, input, select, textarea, summary, label, [role="button"], [onclick], [tabindex]:not([tabindex="-1"])'
+        const brightRedProbe = document.createElement('span')
+        brightRedProbe.style.color = 'var(--bright-red)'
+        document.body.appendChild(brightRedProbe)
+        const brightRedColor = window.getComputedStyle(brightRedProbe).color
+        brightRedProbe.remove()
+
+        const isBrightRedElement = (target) => {
+            let current = target
+
+            while (current instanceof Element) {
+                const styles = window.getComputedStyle(current)
+                if (
+                    styles.backgroundColor === brightRedColor ||
+                    styles.color === brightRedColor
+                ) {
+                    return true
+                }
+                current = current.parentElement
+            }
+
+            return false
+        }
 
         const matchesPointerRule = (element) => {
             if (element.style?.cursor === 'pointer') return true
@@ -80,10 +103,21 @@ function CustomCursor() {
             cursorRef.current.style.transform =
                 `translate3d(${event.clientX}px, ${event.clientY}px, 0)`
             cursorRef.current.style.opacity = '1'
+            const isTileHover = Boolean(event.target.closest('.intro-page__tile'))
+            const isProjectHover = Boolean(event.target.closest('.project-card'))
             cursorRef.current.classList.toggle(
-                'custom-cursor--tile-hover',
-                Boolean(event.target.closest('.intro-page__tile')),
+                'custom-cursor--on-bright-red',
+                isBrightRedElement(event.target),
             )
+            cursorRef.current.classList.toggle('custom-cursor--tile-hover', isTileHover)
+            cursorRef.current.classList.toggle('custom-cursor--project-hover', isProjectHover)
+            if (labelRef.current) {
+                labelRef.current.textContent = isTileHover
+                    ? 'click me!'
+                    : isProjectHover
+                        ? 'view case study'
+                        : ''
+            }
             cursorRef.current.classList.toggle(
                 'custom-cursor--clickable',
                 isClickable(event.target),
@@ -95,6 +129,8 @@ function CustomCursor() {
                 cursorRef.current.style.opacity = '0'
                 cursorRef.current.classList.remove('custom-cursor--pressed')
                 cursorRef.current.classList.remove('custom-cursor--tile-hover')
+                cursorRef.current.classList.remove('custom-cursor--project-hover')
+                cursorRef.current.classList.remove('custom-cursor--on-bright-red')
             }
         }
 
@@ -127,7 +163,7 @@ function CustomCursor() {
     return (
         <div ref={cursorRef} className="custom-cursor" aria-hidden="true">
             <div className="custom-cursor__circle" />
-            <div className="custom-cursor__tile-label">click me!</div>
+            <div ref={labelRef} className="custom-cursor__tile-label" />
         </div>
     )
 }
