@@ -63,12 +63,11 @@
 }
 
 .play-section__placeholder {
+  position: relative;
   width: 16.25rem;
   min-height: 18.75rem;
   margin: 0 auto;
   box-sizing: border-box;
-  display: grid;
-  place-items: center;
   border: 0.1875rem dashed var(--dark-green);
   border-bottom: 1.125rem solid var(--sage);
   background: var(--cream);
@@ -79,6 +78,63 @@
   font-weight: var(--small-weight);
   letter-spacing: var(--small-letter-spacing);
 
+}
+
+.play-section__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.play-section__drawing-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.play-section__drawing-button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: var(--small);
+  line-height: 1;
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform 180ms ease;
+  cursor: pointer;
+  font-weight: var(--small-weight);
+  letter-spacing: var(--small-letter-spacing);
+}
+
+.play-section__drawing-button::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.25rem;
+  left: 0;
+  height: 0.0625rem;
+  background: var(--cream);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 180ms ease;
+}
+
+.play-section__drawing-button:hover,
+.play-section__drawing-button:focus-visible {
+  transform: scale(1.025);
+}
+
+.play-section__drawing-button:hover::after,
+.play-section__drawing-button:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .play-section__doodle-note {

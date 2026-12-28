@@ -163,6 +163,7 @@ function App() {
       <div className="play-route">
         <Navbar onLinkClick={handleNavLink} onRevisitIntro={revisitIntro} />
         <PlayPage />
+        <Footer />
       </div>
     )
   } else {

@@ -1,4 +1,5 @@
 import './Footer.css'
+import { useCallback, useEffect, useRef } from 'react'
 
 const defaultLinks = {
   instagram: '#',
@@ -8,6 +9,144 @@ const defaultLinks = {
 }
 
 function Footer({ links = defaultLinks }) {
+  const canvasRef = useRef(null)
+  const strokesRef = useRef([])
+  const drawingRef = useRef(false)
+  const leftCanvasRef = useRef(false)
+
+  const redrawCanvas = useCallback(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+
+    const context = canvas.getContext('2d')
+    const bounds = canvas.getBoundingClientRect()
+    const pixelRatio = window.devicePixelRatio || 1
+
+    if (canvas.width !== Math.round(bounds.width * pixelRatio) || canvas.height !== Math.round(bounds.height * pixelRatio)) {
+      canvas.width = Math.round(bounds.width * pixelRatio)
+      canvas.height = Math.round(bounds.height * pixelRatio)
+    }
+
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+    context.clearRect(0, 0, bounds.width, bounds.height)
+    context.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--dark-red').trim()
+    context.fillStyle = context.strokeStyle
+    context.lineCap = 'round'
+    context.lineJoin = 'round'
+    context.lineWidth = 3.5
+
+    strokesRef.current.forEach((stroke) => {
+      if (stroke.length === 1) {
+        context.beginPath()
+        context.arc(
+          stroke[0].x * bounds.width,
+          stroke[0].y * bounds.height,
+          context.lineWidth / 2,
+          0,
+          Math.PI * 2
+        )
+        context.fill()
+        return
+      }
+
+      if (stroke.length < 2) return
+
+      context.beginPath()
+      context.moveTo(stroke[0].x * bounds.width, stroke[0].y * bounds.height)
+      for (let index = 1; index < stroke.length; index += 1) {
+        context.lineTo(stroke[index].x * bounds.width, stroke[index].y * bounds.height)
+      }
+      context.stroke()
+    })
+  }, [])
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return undefined
+
+    redrawCanvas()
+    const resizeObserver = new ResizeObserver(redrawCanvas)
+    resizeObserver.observe(canvas)
+
+    return () => resizeObserver.disconnect()
+  }, [redrawCanvas])
+
+  const getCanvasPoint = (event) => {
+    const bounds = canvasRef.current.getBoundingClientRect()
+    const x = (event.clientX - bounds.left) / bounds.width
+    const y = (event.clientY - bounds.top) / bounds.height
+
+    if (x < 0 || x > 1 || y < 0 || y > 1) return null
+
+    return { x, y }
+  }
+
+  const startDrawing = (event) => {
+    if (event.button !== 0) return
+
+    const point = getCanvasPoint(event)
+    if (!point) return
+
+    event.preventDefault()
+    drawingRef.current = true
+    leftCanvasRef.current = false
+    canvasRef.current.setPointerCapture(event.pointerId)
+    strokesRef.current.push([point])
+    redrawCanvas()
+  }
+
+  const draw = (event) => {
+    if (!drawingRef.current) return
+
+    event.preventDefault()
+    const strokes = strokesRef.current
+    const nextPoint = getCanvasPoint(event)
+
+    if (!nextPoint) {
+      leftCanvasRef.current = true
+      return
+    }
+
+    if (leftCanvasRef.current) {
+      leftCanvasRef.current = false
+      strokes.push([nextPoint])
+      redrawCanvas()
+      return
+    }
+
+    const currentStroke = strokes[strokes.length - 1]
+    const previousPoint = currentStroke[currentStroke.length - 1]
+    const bounds = canvasRef.current.getBoundingClientRect()
+    const distance = Math.hypot(
+      (nextPoint.x - previousPoint.x) * bounds.width,
+      (nextPoint.y - previousPoint.y) * bounds.height
+    )
+
+    if (distance < 1) return
+    currentStroke.push(nextPoint)
+    redrawCanvas()
+  }
+
+  const stopDrawing = (event) => {
+    if (!drawingRef.current) return
+
+    drawingRef.current = false
+    leftCanvasRef.current = false
+    if (canvasRef.current.hasPointerCapture(event.pointerId)) {
+      canvasRef.current.releasePointerCapture(event.pointerId)
+    }
+  }
+
+  const undo = () => {
+    strokesRef.current.pop()
+    redrawCanvas()
+  }
+
+  const clear = () => {
+    strokesRef.current = []
+    redrawCanvas()
+  }
+
   return (
     <footer className="play-section">
       <div className="play-section__arrow" aria-hidden="true">
@@ -24,11 +163,23 @@ function Footer({ links = defaultLinks }) {
 
         <div className="play-section__art-area">
           <div className="play-section__placeholder" role="img" aria-label="Placeholder for play doodle artwork">
-            <span>Play artwork placeholder</span>
+            <canvas
+              ref={canvasRef}
+              className="play-section__canvas"
+              aria-label="Mahjong tile drawing canvas"
+              onPointerDown={startDrawing}
+              onPointerMove={draw}
+              onPointerUp={stopDrawing}
+              onPointerCancel={stopDrawing}
+            />
           </div>
           <p className="play-section__doodle-note" aria-hidden="true">
             ← doodle here!
           </p>
+          <div className="play-section__drawing-controls" aria-label="Drawing controls">
+            <button type="button" className="play-section__drawing-button" onClick={undo}>undo</button>
+            <button type="button" className="play-section__drawing-button" onClick={clear}>clear</button>
+          </div>
         </div>
       </div>
 

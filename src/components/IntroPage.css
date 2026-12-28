@@ -191,7 +191,7 @@ cursor: default;
   color: var(--dark-green);
   font-family: var(--font-heading);
   font-size: var(--medium);
-transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
   font-weight: var(--medium-weight);
   letter-spacing: var(--medium-letter-spacing);
 

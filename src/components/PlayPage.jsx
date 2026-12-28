@@ -81,13 +81,43 @@ const imageBlurbs = {
   'crafts/2': 'cross-stitchinggg so cool',
   'crafts/3': 'cute in theory but inconvenient in practice',
   'crafts/4': 'welcome to college :)',
-  'crafts/5': 'had such a fun time designing this custom photobook for my sis\'s bday present!',
+  'crafts/5': 'custom photobook for my sis\'s bday--peep THE shinaya holding baby me in the bottom right',
 
   'murals-paintings/0': 'fav mural i did: space themed w/ each physics unit as a constellation!',
   'murals-paintings/1': 'freshman year dorm wall!',
   'murals-paintings/2': 'poseidon-themed mural! do you know what MMXXVI means? ;)',
   'murals-paintings/4': 'mother\'s day gift of her favorite flowers',
   'murals-paintings/5': 'a painting of my poetry book cover in honor of publishing! :\') loving koromebi technique',
+
+  'books/0': 'beautiful book about friendships, talent, money, fame, art, life',
+  'books/1': 'both amazing reads + better bc they were 20% off!',
+  'books/2': 'such a cool perspective on marriage and love',
+  'books/3': 'can you tell the odyssey got me in a chokehold this was fabulous',
+
+  'poetry/0': 'published my very first poetry book this past summer :) feeling proud',
+  'poetry/1': 'ty shin for the pics',
+  'poetry/2': 'published my very first poetry book this past summer :) feeling proud',
+  'poetry/3': '3 years of writing poetry!',
+
+  'photography/0': '@ denny field',
+  'photography/3': '@ legion of honor in sf',
+  'photography/13': '@ twice sold tales',
+  'photography/16': '@ seattle ferris wheel',
+  'photography/19': '@ mason lake',
+  'photography/21': '@ farine cafe',
+  'photography/23': '@ lake ingalls',
+
+  'music/0': 'went to role model concert best ever',
+  'music/2': 'was my top album on spotify wrapped',
+  'music/3': 'perfect no notes',
+  'music/4': 'whimsy, sparkles, and glittery pink',
+  'music/5': 'the man the myth the meatslab my love',
+
+  'matcha-coffee/0': 'before home cafe!',
+  'matcha-coffee/3': 'after home cafe...',
+
+  'baking/0': 'homemade mango sticky rice YUM',
+  'baking/1': 'no-bake yuzu cheesecake best thing ever',
 }
 
 function slugify(value) {

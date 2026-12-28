@@ -66,14 +66,6 @@
   backdrop-filter: none;
 }
 
-.about-route .navbar {
-  background: var(--cream);
-}
-
-.about-route .navbar--floating {
-  background: var(--cream);
-}
-
 .navbar--hidden {
   transform: translateY(-110%);
 }
