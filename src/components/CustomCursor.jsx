@@ -81,6 +81,10 @@ function CustomCursor() {
                 `translate3d(${event.clientX}px, ${event.clientY}px, 0)`
             cursorRef.current.style.opacity = '1'
             cursorRef.current.classList.toggle(
+                'custom-cursor--tile-hover',
+                Boolean(event.target.closest('.intro-page__tile')),
+            )
+            cursorRef.current.classList.toggle(
                 'custom-cursor--clickable',
                 isClickable(event.target),
             )
@@ -90,6 +94,7 @@ function CustomCursor() {
             if (cursorRef.current) {
                 cursorRef.current.style.opacity = '0'
                 cursorRef.current.classList.remove('custom-cursor--pressed')
+                cursorRef.current.classList.remove('custom-cursor--tile-hover')
             }
         }
 
@@ -122,6 +127,7 @@ function CustomCursor() {
     return (
         <div ref={cursorRef} className="custom-cursor" aria-hidden="true">
             <div className="custom-cursor__circle" />
+            <div className="custom-cursor__tile-label">click me!</div>
         </div>
     )
 }

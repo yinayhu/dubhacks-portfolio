@@ -10,7 +10,8 @@ function IntroPage({ onEnter, isTransitioning }) {
     'adding whimsy to the little moments',
     'curating my corner of the internet',
     'technological innovation blended with artistic creativity',
-    'i love mahjong--let\u2019s play!',
+    'i love mahjong - let\u2019s play!',
+    'always noticing the small details',
   ]
   const [currentSlogan, setCurrentSlogan] = useState(slogans[0])
   const [typedSlogan, setTypedSlogan] = useState('')
@@ -67,6 +68,7 @@ function IntroPage({ onEnter, isTransitioning }) {
         <h1 className="intro-page__heading">hi, my name is</h1>
 
         <div className="intro-page__name">
+          <img className="intro-page__star intro-page__star--left" src="/assets/intro/star.png" alt="" aria-hidden="true" />
           {tiles.map((tile) => {
             const isFlipped = flippedTiles.includes(tile.letter)
             return (
@@ -89,6 +91,7 @@ function IntroPage({ onEnter, isTransitioning }) {
               </button>
             )
           })}
+          <img className="intro-page__star intro-page__star--right" src="/assets/intro/star.png" alt="" aria-hidden="true" />
         </div>
 
         <p

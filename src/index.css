@@ -81,6 +81,43 @@ a:focus-visible {
     background-color 120ms ease;
 }
 
+.custom-cursor__tile-label {
+  display: block;
+  position: absolute;
+  width: max-content;
+  padding: 0.55rem 0.75rem;
+  border-radius: 1rem;
+  background: var(--gold);
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: var(--small);
+  line-height: 1;
+  font-weight: var(--small-weight);
+  letter-spacing: var(--small-letter-spacing);
+  transform: translate(-50%, -50%) scale(0.92);
+  transform-origin: center;
+  box-shadow: 0 0.5rem 1.5rem rgba(131, 27, 28, 0.18);
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    visibility 0s linear 180ms;
+}
+
+.custom-cursor.custom-cursor--tile-hover .custom-cursor__circle {
+  display: none;
+}
+
+.custom-cursor.custom-cursor--tile-hover .custom-cursor__tile-label {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+  transition-delay: 0s;
+}
+
 .custom-cursor.custom-cursor--clickable .custom-cursor__circle {
   border-width: 2px;
   background: transparent;

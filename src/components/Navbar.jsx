@@ -8,14 +8,14 @@ const defaultLinks = [
     image: '/assets/nav/nav_projects.png',
   },
   {
-    label: 'About',
-    href: '#about',
-    image: '/assets/nav/nav_about.png',
-  },
-  {
     label: 'Why DubHacks',
     href: '#why-dh',
     image: '/assets/nav/nav_whyDH.png',
+  },
+  {
+    label: 'About',
+    href: '#about',
+    image: '/assets/nav/nav_about.png',
   },
   {
     label: 'Play',
