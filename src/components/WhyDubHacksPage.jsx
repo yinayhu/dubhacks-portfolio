@@ -6,19 +6,22 @@ const tiles = [
     id: 'dh',
     label: 'why DH',
     heading: 'why dubhacks?',
-    placeholder: 'dubhacks picture / logo',
+    image: '/assets/whyDH/why_DH.png',
+    imageAlt: 'Why DubHacks tile',
   },
   {
     id: 'design',
     label: 'why design',
     heading: 'why design?',
-    placeholder: 'design picture placeholder',
+    image: '/assets/whyDH/why_design.png',
+    imageAlt: 'Why design tile',
   },
   {
     id: 'tech',
     label: 'why tech',
     heading: 'why tech?',
-    placeholder: 'tech picture placeholder',
+    image: '/assets/whyDH/why_tech.png',
+    imageAlt: 'Why tech tile',
   },
 ]
 
@@ -63,6 +66,12 @@ const tileCopy = {
 function WhyDubHacksPage() {
   const [frontTile, setFrontTile] = useState('dh')
   const activeTile = tiles.find((tile) => tile.id === frontTile)
+  const currentIndex = tiles.findIndex((tile) => tile.id === frontTile)
+
+  const navigateTiles = (offset) => {
+    const nextIndex = (currentIndex + offset + tiles.length) % tiles.length
+    setFrontTile(tiles[nextIndex].id)
+  }
 
   return (
     <section className="why-dh" id="why-dh" aria-labelledby="why-dh-heading">
@@ -92,7 +101,7 @@ function WhyDubHacksPage() {
               aria-pressed={frontTile === tile.id}
               aria-label={`Bring ${tile.label} tile to the front`}
             >
-              <span className="why-dh__tile-placeholder">{tile.placeholder}</span>
+              <img className="why-dh__tile-image" src={tile.image} alt={tile.imageAlt} />
             </button>
           ))}
 
@@ -106,9 +115,26 @@ function WhyDubHacksPage() {
               onClick={() => setFrontTile(tile.id)}
               aria-label={`Bring ${tile.label} tile to the front`}
             >
-              {tile.label}
+              <svg className="why-dh__star-shape" viewBox="0 0 100 100" aria-hidden="true">
+                <polygon
+                  points="50,2 61,34 98,35 68,57 79,94 50,71 20,94 31,57 2,35 39,34"
+                  stroke="var(--gold)"
+                  strokeWidth="8"
+                  strokeLinejoin="round"
+                  fill="var(--gold)"
+                />
+              </svg>
+              <span className="why-dh__star-label">{tile.label}</span>
             </button>
           ))}
+          <div className="why-dh__navigation" aria-label="Navigate Why DubHacks sections">
+            <button type="button" onClick={() => navigateTiles(-1)} aria-label="Previous section">
+              ‹
+            </button>
+            <button type="button" onClick={() => navigateTiles(1)} aria-label="Next section">
+              ›
+            </button>
+          </div>
         </div>
       </div>
     </section>

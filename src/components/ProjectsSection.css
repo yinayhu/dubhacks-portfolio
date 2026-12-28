@@ -2,7 +2,7 @@
   width: 100%;
   box-sizing: border-box;
   padding: 4.5rem 2rem 6rem;
-  background: var(--sage);
+  background-color: var(--sage);
   color: var(--dark-green);
   scroll-margin-top: 1.5rem;
 }
@@ -94,6 +94,15 @@ line-height: 0.95;
   object-fit: cover;
 }
 
+.project-card__hover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
 .project-card__description {
   margin: -0.5rem 0 0;
   color: var(--bright-red);
@@ -136,5 +145,9 @@ line-height: 0.95;
   .project-card:hover,
   .project-card:focus-visible {
     transform: none;
+  }
+
+  .project-card__hover-image {
+    display: none;
   }
 }
