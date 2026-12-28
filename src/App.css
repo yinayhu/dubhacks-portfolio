@@ -9,11 +9,19 @@
   --bright-red: #CC322F;
   --dark-red: #831B1C;
 
-  --font-heading: "Playfair Display", Georgia, serif;
-  --font-secondary-heading: "Inter", Arial, sans-serif;
+  --font-heading: "Inter", Arial, sans-serif;
   --font-body: "Inter", Arial, sans-serif;
 
-  --letter-spacing-default: -0.02em;
+  --large: clamp(2rem, 3.2vw, 3.5rem);
+  --medium: clamp(1.05rem, 2vw, 1.45rem);
+  --small: clamp(0.875rem, 1.333vw, 1rem);
+
+  --large-weight: 700;
+  --large-letter-spacing: -0.04em;
+  --medium-weight: 700;
+  --medium-letter-spacing: -0.03em;
+  --small-weight: 400;
+  --small-letter-spacing: -0.02em;
 }
 
 .landing-page {
@@ -51,9 +59,9 @@
 
 .page-anchor {
   display: block;
-  scroll-margin-top: 24px;
+  scroll-margin-top: 1.5rem;
 }
 
 .page-anchor--end {
-  height: 1px;
+  height: 0.0625rem;
 }

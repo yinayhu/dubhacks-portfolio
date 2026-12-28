@@ -1,14 +1,14 @@
 .projects-section {
   width: 100%;
   box-sizing: border-box;
-  padding: 72px 32px 96px;
+  padding: 4.5rem 2rem 6rem;
   background: var(--sage);
   color: var(--dark-green);
-  scroll-margin-top: 24px;
+  scroll-margin-top: 1.5rem;
 }
 
 .projects-section__header {
-  margin: 0 auto 56px;
+  margin: 0 auto 3.5rem;
   text-align: center;
 }
 
@@ -16,33 +16,41 @@
   display: flex;
   flex-direction: column;
   margin: 0;
-  font-family: var(--font-secondary-heading);
-  font-size: clamp(2.2rem, 5vw, 4.2rem);
-  line-height: 0.95;
+  font-family: var(--font-heading);
+  font-size: var(--large);
+line-height: 0.95;
+  font-weight: var(--large-weight);
+  letter-spacing: var(--large-letter-spacing);
+
 }
 
 .projects-section__title [lang="zh"] {
-  margin-bottom: 8px;
+  margin-bottom: 0.5rem;
   font-family: var(--font-heading);
-  font-size: 0.9em;
+  font-size: var(--large);
+  font-weight: var(--large-weight);
+  letter-spacing: var(--large-letter-spacing);
+
 }
 
 .projects-section__subtitle {
-  margin: 24px 0 0;
+  margin: 1.5rem 0 0;
   color: var(--bright-red);
   font-family: var(--font-body);
-  font-size: 1.05rem;
+  font-size: var(--small);
   font-style: italic;
-  font-weight: 700;
+  font-weight: var(--small-weight);
+  letter-spacing: var(--small-letter-spacing);
+
 }
 
 .projects-section__grid {
-  width: min(1040px, 100%);
+  width: min(65rem, 100%);
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: clamp(24px, 5vw, 64px);
+  gap: clamp(1.5rem, 5vw, 4rem);
 }
 
 .project-card {
@@ -61,13 +69,15 @@
 
 .project-card__title {
   min-height: 3.4em;
-  margin: 0 0 14px;
+  margin: 0 0 0.3125rem;
   color: var(--bright-green);
-  font-family: var(--font-secondary-heading);
-  font-size: clamp(1.05rem, 2vw, 1.45rem);
-  font-weight: 500;
-  line-height: 1.25;
+  font-family: var(--font-heading);
+  font-size: var(--medium);
+line-height: 1.25;
   text-align: center;
+  font-weight: var(--medium-weight);
+  letter-spacing: var(--medium-letter-spacing);
+
 }
 
 .project-card__image-wrap {
@@ -75,9 +85,9 @@
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 0.25rem;
   background: #e5e5df;
-  box-shadow: 0 1px 0 rgba(39, 65, 40, 0.12);
+  box-shadow: 0 0.0625rem 0 rgba(39, 65, 40, 0.12);
 }
 
 .project-card__image {
@@ -93,58 +103,54 @@
   display: grid;
   place-items: center;
   color: var(--dark-green);
-  font-family: var(--font-secondary-heading);
+  font-family: var(--font-heading);
   text-align: center;
 }
 
 .project-card__number {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 0.625rem;
+  left: 0.625rem;
   color: var(--dark-green);
-  font-family: var(--font-secondary-heading);
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: var(--medium);
+  font-weight: var(--medium-weight);
+  letter-spacing: var(--medium-letter-spacing);
+
 }
 
 .project-card__number::before {
   content: "";
   position: absolute;
   z-index: -1;
-  top: -8px;
-  bottom: -8px;
-  left: -14px;
-  width: 10px;
+  top: -0.5rem;
+  bottom: -0.5rem;
+  left: -0.875rem;
+  width: 0.625rem;
   background: var(--bright-green);
 }
 
 .project-card__description {
-  margin: 16px 0 0;
+  margin: 1rem 0 0;
   color: var(--bright-red);
-  font-family: var(--font-secondary-heading);
-  font-size: 0.9rem;
-  font-style: italic;
+  font-family: var(--font-body);
+  font-size: var(--small);
   line-height: 1.35;
   text-align: center;
+  font-weight: var(--small-weight);
+  letter-spacing: var(--small-letter-spacing);
+
 }
 
-.project-card--left .project-card__description {
-  text-align: left;
-}
-
-.project-card--right .project-card__description {
-  text-align: right;
-}
-
-@media (max-width: 760px) {
+@media (max-width: 47.5rem) {
   .projects-section {
-    padding-right: 20px;
-    padding-left: 20px;
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
   }
 
   .projects-section__grid {
     grid-template-columns: 1fr;
-    width: min(420px, 100%);
+    width: min(26.25rem, 100%);
   }
 
   .project-card__title {

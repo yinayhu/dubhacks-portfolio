@@ -5,13 +5,13 @@
   place-items: center;
   position: relative;
   z-index: 1;
-  padding: 8px 8%;
+  padding: 0.5rem 8%;
   box-sizing: border-box;
 }
 
 .mahjong-table__image {
   display: block;
-  width: min(760px, 82%);
+  width: min(47.5rem, 82%);
   height: auto;
   transform: scale(1) rotate(0deg);
   transform-origin: center;
@@ -28,12 +28,12 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40rem) {
   .mahjong-table {
-    padding: 8px 10%;
+    padding: 0.5rem 10%;
   }
 
   .mahjong-table__image {
-    width: min(410px, 84%);
+    width: min(25.625rem, 84%);
   }
 }

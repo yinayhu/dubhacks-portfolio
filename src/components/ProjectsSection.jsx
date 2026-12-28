@@ -14,7 +14,7 @@ const projects = [
   {
     number: '2',
     title: 'how + why i built this website',
-    description: 'the meaning behind mahjong, the intention behind hand-drawn illustrations, where AI played a role (and didn’t)—expressing myself through visual and interaction design.',
+    description: 'the intention behind mahjong, the hours of hand-drawn illustrations, where AI played a role (and didn’t)--how i expressed myself through visual and interaction design.',
     image: null,
     imageAlt: '',
     href: '#project-2',
@@ -23,7 +23,7 @@ const projects = [
   {
     number: '3',
     title: 'making club information easy + accessible',
-    description: 'designing a website to centralize confusing club information into an easy-to-follow handbook tailored to new members and parents.',
+    description: 'designing a website to centralize club information, tailored to new members and parents.',
     image: null,
     imageAlt: '',
     href: '#project-3',

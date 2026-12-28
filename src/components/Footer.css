@@ -8,100 +8,113 @@
 }
 
 .play-section__arrow {
-  height: 44px;
+  height: 2.75rem;
   color: var(--cream);
   font-family: var(--font-heading);
-  font-size: 3.5rem;
+  font-size: var(--large);
   line-height: 0.8;
   text-align: center;
+  font-weight: var(--large-weight);
+  letter-spacing: var(--large-letter-spacing);
+
 }
 
 .play-section__content {
-  min-height: 420px;
+  min-height: 26.25rem;
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: 1fr 320px 1fr;
+  grid-template-columns: 1fr 20rem 1fr;
   align-items: center;
-  gap: 24px;
-  padding: 24px 48px 48px;
+  gap: 1.5rem;
+  padding: 1.5rem 3rem 3rem;
 }
 
 .play-section__copy {
   align-self: start;
-  padding-top: 20px;
-  font-family: var(--font-secondary-heading);
+  padding-top: 1.25rem;
+  font-family: var(--font-heading);
   text-align: left;
 }
 
 .play-section__copy p {
-  margin: 8px 0 0;
+  margin: 0.5rem 0 0;
   line-height: 1.35;
 }
 
 .play-section__title {
   max-width: 70%;
-  margin: 0 0 20px;
+  margin: 0 0 1.25rem;
   color: var(--cream);
-  font-family: var(--font-secondary-heading);
-  font-size: clamp(2rem, 3vw, 3.5rem);
+  font-family: var(--font-heading);
+  font-size: var(--large);
   line-height: 1;
+  font-weight: var(--large-weight);
+  letter-spacing: var(--large-letter-spacing);
+
 }
 
 .play-section__title [lang="zh"] {
-  font-family: sans-serif;
+  font-family: var(--font-body);
 }
 
 .play-section__art-area {
   position: relative;
-  width: 320px;
+  width: 20rem;
 }
 
 .play-section__placeholder {
-  width: 260px;
-  min-height: 300px;
+  width: 16.25rem;
+  min-height: 18.75rem;
   margin: 0 auto;
   box-sizing: border-box;
   display: grid;
   place-items: center;
-  border: 3px dashed var(--dark-green);
-  border-bottom: 18px solid var(--sage);
+  border: 0.1875rem dashed var(--dark-green);
+  border-bottom: 1.125rem solid var(--sage);
   background: var(--cream);
   color: var(--dark-green);
-  font-family: var(--font-secondary-heading);
-  font-size: 0.85rem;
+  font-family: var(--font-heading);
+  font-size: var(--small);
   text-align: center;
+  font-weight: var(--small-weight);
+  letter-spacing: var(--small-letter-spacing);
+
 }
 
 .play-section__doodle-note {
   position: absolute;
   top: 50%;
-  right: -132px;
-  width: 120px;
+  right: -8.25rem;
+  width: 7.5rem;
   margin: 0;
   color: var(--cream);
-  font-family: var(--font-secondary-heading);
-  font-size: 0.85rem;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--small);
   transform: translateY(-50%);
+  font-weight: var(--small-weight);
+  letter-spacing: var(--small-letter-spacing);
+
 }
 
 .footer__bar {
   width: 100%;
-  min-height: 96px;
+  min-height: 6rem;
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding: 24px 32px;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
   background: transparent;
   color: var(--cream);
-  font-family: var(--font-secondary-heading);
+  font-family: var(--font-heading);
 }
 
 .footer__contacts {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 1rem;
 }
 
 .footer__contact-link {
@@ -114,19 +127,18 @@
 
 .footer__contact-link:hover,
 .footer__contact-link:focus-visible {
-  transform: translateY(-2px);
+  transform: translateY(-0.125rem);
   opacity: 0.82;
 }
 
 .footer__icon {
-  width: 28px;
-  height: 28px;
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .footer__resume,
 .footer__top {
   color: var(--cream);
-  font-weight: 700;
   text-decoration: none;
   transition: opacity 180ms ease;
 }
@@ -137,14 +149,14 @@
 .footer__top:focus-visible {
   opacity: 0.82;
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: 0.25rem;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 47.5rem) {
   .play-section__content {
     grid-template-columns: 1fr;
     justify-items: center;
-    padding: 24px 24px 48px;
+    padding: 1.5rem 1.5rem 3rem;
   }
 
   .play-section__copy {
@@ -153,7 +165,7 @@
   }
 
   .play-section__art-area {
-    margin-top: 8px;
+    margin-top: 0.5rem;
   }
 
   .play-section__doodle-note {
@@ -163,6 +175,6 @@
   .footer__bar {
     align-items: flex-start;
     flex-direction: column;
-    padding: 24px 16px;
+    padding: 1.5rem 1rem;
   }
 }

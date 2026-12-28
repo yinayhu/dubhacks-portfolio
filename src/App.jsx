@@ -1,5 +1,6 @@
 import './App.css'
 import { useEffect, useRef, useState } from 'react'
+import CustomCursor from './components/CustomCursor'
 import DesignArtSection from './components/DesignArtSection'
 import IntroPage from './components/IntroPage'
 import LandingPage from './components/LandingPage'
@@ -132,54 +133,57 @@ function App() {
     }
   }
 
+  let pageContent
+
   if (!showLanding) {
-    return (
+    pageContent = (
       <IntroPage
         onEnter={enterLandingPage}
         isTransitioning={isTransitioning}
       />
     )
-  }
-
-  if (page === 'about') {
-    return (
+  } else if (page === 'about') {
+    pageContent = (
       <div className="about-route">
-        <Navbar onLinkClick={handleNavLink} />
+        <Navbar onLinkClick={handleNavLink} onRevisitIntro={revisitIntro} />
         <AboutPage />
         <Footer />
       </div>
     )
-  }
-
-  if (page === 'why-dh') {
-    return (
+  } else if (page === 'why-dh') {
+    pageContent = (
       <div className="why-dh-route">
-        <Navbar onLinkClick={handleNavLink} />
+        <Navbar onLinkClick={handleNavLink} onRevisitIntro={revisitIntro} />
         <WhyDubHacksPage />
         <Footer />
       </div>
     )
-  }
-
-  if (page === 'play') {
-    return (
+  } else if (page === 'play') {
+    pageContent = (
       <div className="play-route">
-        <Navbar onLinkClick={handleNavLink} />
+        <Navbar onLinkClick={handleNavLink} onRevisitIntro={revisitIntro} />
         <PlayPage />
+      </div>
+    )
+  } else {
+    pageContent = (
+      <div className="landing-page landing-page--entered">
+        <main className="landing-page__main">
+          <Navbar onLinkClick={handleNavLink} onRevisitIntro={revisitIntro} />
+          <LandingPage />
+          <ProjectsSection />
+          <DesignArtSection />
+          <Footer />
+        </main>
       </div>
     )
   }
 
   return (
-    <div className="landing-page landing-page--entered">
-      <main className="landing-page__main">
-        <Navbar onLinkClick={handleNavLink} />
-        <LandingPage onRevisitIntro={revisitIntro} />
-        <ProjectsSection />
-        <DesignArtSection />
-        <Footer />
-      </main>
-    </div>
+    <>
+      <CustomCursor />
+      {pageContent}
+    </>
   )
 }
 

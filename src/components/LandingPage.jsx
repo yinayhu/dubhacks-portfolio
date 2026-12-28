@@ -1,16 +1,9 @@
 import MahjongTable from './MahjongTable'
 import './LandingPage.css'
 
-function LandingPage({ onRevisitIntro }) {
+function LandingPage() {
   return (
     <section className="landing-page-content" id="about">
-      <button
-        className="landing-page-content__revisit"
-        type="button"
-        onClick={onRevisitIntro}
-      >
-        &larr; revisit intro
-      </button>
       <h1 className="landing-page-content__heading">
         here&rsquo;s what i bring to the table:
       </h1>

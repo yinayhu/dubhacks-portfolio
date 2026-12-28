@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
 :root {
   font-family: var(--font-body, Inter), ui-sans-serif, system-ui, -apple-system,
@@ -20,22 +20,22 @@ html {
 }
 
 body {
-  min-width: 320px;
+  min-width: 20rem;
   min-height: 100vh;
   margin: 0;
   font-family: var(--font-body);
-  letter-spacing: var(--letter-spacing-default);
-}
+  font-size: var(--small);
+  font-weight: var(--small-weight);
+  letter-spacing: var(--small-letter-spacing);
 
-button,
-input,
-textarea,
-select {
-  letter-spacing: inherit;
 }
 
 h1 {
   font-family: var(--font-heading);
+  font-size: var(--large);
+  font-weight: var(--large-weight);
+  letter-spacing: var(--large-letter-spacing);
+
 }
 
 h2,
@@ -43,10 +43,64 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-secondary-heading);
+  font-family: var(--font-heading);
+  font-size: var(--large);
+  font-weight: var(--large-weight);
+  letter-spacing: var(--large-letter-spacing);
+
 }
 
 a:focus-visible {
-  outline: 3px solid rgba(109, 74, 255, 0.45);
-  outline-offset: 4px;
+  outline: 0.1875rem solid rgba(109, 74, 255, 0.45);
+  outline-offset: 0.25rem;
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 1000;
+  will-change: transform;
+  opacity: 0;
+}
+
+.custom-cursor__circle {
+  position: absolute;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 0 solid var(--gold);
+  border-radius: 50%;
+  background: var(--gold);
+  transform: translate(-50%, -50%) scale(1);
+  transition:
+    transform 160ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    border-width 120ms ease,
+    background-color 120ms ease;
+}
+
+.custom-cursor.custom-cursor--clickable .custom-cursor__circle {
+  border-width: 2px;
+  background: transparent;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.custom-cursor.custom-cursor--pressed .custom-cursor__circle {
+  transform: translate(-50%, -50%) scale(0.82);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor {
+    display: none;
+  }
 }

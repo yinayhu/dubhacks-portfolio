@@ -30,6 +30,7 @@ function Navbar({
   className = '',
   style,
   onLinkClick,
+  onRevisitIntro,
 }) {
   const [isFloating, setIsFloating] = useState(false)
   const [isHidden, setIsHidden] = useState(false)
@@ -85,6 +86,15 @@ function Navbar({
         aria-label={ariaLabel}
         style={style}
       >
+        {onRevisitIntro && (
+          <button
+            className="navbar__revisit"
+            type="button"
+            onClick={onRevisitIntro}
+          >
+            revisit intro
+          </button>
+        )}
         <ul className="navbar__links">
           {links.map((link) => (
             <li className="navbar__link-item" key={`${link.href}-${link.label}`}>

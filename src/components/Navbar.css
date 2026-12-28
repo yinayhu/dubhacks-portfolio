@@ -8,9 +8,53 @@
   position: relative;
   z-index: 100;
   width: 100%;
-  padding: 20px 24px 12px;
+  padding: 1.25rem 1.5rem 0.75rem;
   background: transparent;
   transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.navbar__revisit {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--beige);
+  font-family: var(--font-heading);
+  font-size: var(--small);
+  line-height: 1;
+  transform: scale(1);
+  transform-origin: left center;
+  transition: transform 180ms ease;
+  cursor: pointer;
+  font-weight: var(--small-weight);
+  letter-spacing: var(--small-letter-spacing);
+
+}
+
+.navbar__revisit::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.25rem;
+  left: 0;
+  height: 0.0625rem;
+  background: var(--beige);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 180ms ease;
+}
+
+.navbar__revisit:hover,
+.navbar__revisit:focus-visible {
+  transform: scale(1.025);
+}
+
+.navbar__revisit:hover::after,
+.navbar__revisit:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .navbar--floating {
@@ -41,14 +85,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(10px, 1vw, 44px);
+  gap: clamp(0.625rem, 1vw, 2.75rem);
   list-style: none;
 }
 
 .navbar__link-item {
   min-width: 0;
   margin: 0;
-  flex: 0 1 120px;
+  flex: 0 1 7.5rem;
 }
 
 .navbar__link {
@@ -65,7 +109,7 @@
   right: 18%;
   bottom: 4%;
   left: 18%;
-  height: 2px;
+  height: 0.125rem;
   background: var(--bright-red);
   transform: scaleX(0);
   transform-origin: right;
@@ -74,7 +118,7 @@
 
 .navbar__link:hover,
 .navbar__link:focus-visible {
-  transform: translateY(-5px);
+  transform: translateY(-0.3125rem);
 }
 
 .navbar__link:hover::after,
@@ -90,13 +134,18 @@
   user-select: none;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40rem) {
   .navbar {
-    padding: 12px 8px 8px;
+    padding: 0.75rem 0.5rem 0.5rem;
+  }
+
+  .navbar__revisit {
+    top: 0.75rem;
+    left: 0.5rem;
   }
 
   .navbar__links {
-    gap: 4px;
+    gap: 0.25rem;
   }
 
   .navbar__link-item {

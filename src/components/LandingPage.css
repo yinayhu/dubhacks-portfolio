@@ -1,54 +1,39 @@
 .landing-page-content {
-  width: min(1120px, calc(100% - 32px));
+  width: min(70rem, calc(100% - 2rem));
   margin: 0 auto;
-  padding: 64px 0 48px;
-  scroll-margin-top: 24px;
+  padding: 4rem 0 3rem;
+  scroll-margin-top: 1.5rem;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40rem) {
   .landing-page-content {
-    padding-top: 48px;
+    padding-top: 3rem;
   }
 }
 
-.landing-page-content__revisit {
-  display: block;
-  margin: 0 auto 20px;
-  padding: 8px 14px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--beige);
-  color: var(--dark-green);
-  font-family: var(--font-secondary-heading);
-  font-weight: 700;
-}
-
-.landing-page-content__revisit:hover,
-.landing-page-content__revisit:focus-visible {
-  filter: brightness(0.96);
-}
-
 .landing-page-content__heading {
-  margin: 0 0 20px;
+  margin: 0 0 1.25rem;
   color: var(--bright-red);
-  font-family: var(--font-second-heading);
-  font-size: clamp(1.8rem, 3.2vw, 3rem);
-  letter-spacing: -0.04em;
-  line-height: 1;
+  font-family: var(--font-heading);
+  font-size: var(--large);
+line-height: 1;
   text-align: center;
+  font-weight: var(--large-weight);
+  letter-spacing: var(--large-letter-spacing);
+
 }
 
 .landing-page-content__composition {
   position: relative;
-  width: min(1060px, 100%);
-  height: clamp(470px, 52vw, 560px);
+  width: min(66.25rem, 100%);
+  height: clamp(29.375rem, 52vw, 35rem);
   margin: 0 auto;
 }
 
 .landing-page-content__star {
   position: absolute;
   z-index: 2;
-  width: clamp(190px, 30vw, 300px);
+  width: clamp(11.875rem, 30vw, 18.75rem);
   height: auto;
   user-select: none;
   transform-origin: center;
@@ -85,64 +70,67 @@
 }
 
 .landing-page-content__star--work {
-  top: 52px;
+  top: 3.25rem;
   left: 1%;
 }
 
 .landing-page-content__star--team {
-  top: 46px;
+  top: 2.875rem;
   right: 1%;
 }
 
 .landing-page-content__star--detail {
-  bottom: 28px;
+  bottom: 1.75rem;
   left: 4%;
 }
 
 .landing-page-content__star--whimsy {
   right: 4%;
-  bottom: 26px;
+  bottom: 1.625rem;
 }
 
 .landing-page-content__footer {
-  margin-top: 8px;
+  margin-top: 0.5rem;
   text-align: center;
-  font-size: 0.95rem;
+  font-size: var(--small);
   line-height: 1.5;
+  font-weight: var(--small-weight);
+  letter-spacing: var(--small-letter-spacing);
+
 }
 
 .landing-page-content__footer p {
-  margin: 12px 0 0;
+  margin: 0.75rem 0 0;
   color: var(--dark-green);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40rem) {
   .landing-page-content {
-    width: calc(100% - 16px);
-    padding-top: 20px;
+    width: calc(100% - 1rem);
+    padding-top: 1.25rem;
   }
 
   .landing-page-content__composition {
-    height: 390px;
+    height: 24.375rem;
   }
 
   .landing-page-content__star {
-    width: 145px;
+    width: 9.0625rem;
   }
 
   .landing-page-content__star--work {
-    top: 48px;
+    top: 3rem;
   }
 
   .landing-page-content__star--team {
-    top: 42px;
+    top: 2.625rem;
   }
 
   .landing-page-content__star--detail {
-    bottom: 18px;
+    bottom: 1.125rem;
   }
 
   .landing-page-content__star--whimsy {
-    bottom: 16px;
+    bottom: 1rem;
   }
 }
