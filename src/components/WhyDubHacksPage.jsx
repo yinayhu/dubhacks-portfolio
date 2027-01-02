@@ -88,7 +88,7 @@ function WhyDubHacksPage() {
       </div>
 
       <div className="why-dh__visual" aria-label="Why DubHacks tiles">
-        <p className="why-dh__prompt">click each tile<br />to learn more!</p>
+        <p className="why-dh__prompt">click through the tiles<br />to learn more!</p>
         <div className="why-dh__stack">
           {tiles.map((tile) => (
             <button

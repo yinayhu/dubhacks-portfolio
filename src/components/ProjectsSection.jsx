@@ -9,7 +9,7 @@ const projects = [
     image: '/assets/projects/projects_studyhopper.webp',
     hoverImage: '/assets/projects/projects_studyhopper_animated.webp',
     imageAlt: 'StudyHopper project',
-    href: '#project-1',
+    href: '#studyhopper',
     alignment: 'center',
   },
   {
@@ -19,7 +19,7 @@ const projects = [
     image: '/assets/projects/projects_website.webp',
     hoverImage: '/assets/projects/projects_website_animated.webp',
     imageAlt: 'Personal website project',
-    href: '#project-2',
+    href: '#website',
     alignment: 'center',
   },
 ]
